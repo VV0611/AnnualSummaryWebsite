@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>我的 2026 年度总结</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FBF3F2;
+    --cream:#FDF8F1;
+    --white:#FFFDFC;
+    --ink:#4B3A42;
+    --ink2:#8B717A;
+    --ink3:#BCA9AF;
+    --line:#F0E1E2;
+    --line2:#F7EDEC;
+
+    --pink:#E7A3B5;
+    --pinks:#F8DEE5;
+    --blue:#9EBCDC;
+    --blues:#DEEAF5;
+    --lilac:#CFC3E0;
+    --butter:#F3E1BC;
+    --mint:#BFD8CE;
+    --deep:#A95E74;
+
+    --shadow:0 1px 1px rgba(120,80,90,.05), 0 12px 26px -18px rgba(120,80,90,.4);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;color:var(--ink);font-size:15px;line-height:1.75;-webkit-font-smoothing:antialiased;
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+    background:
+      radial-gradient(900px 400px at 8% 0%, rgba(248,222,229,.75), transparent 62%),
+      radial-gradient(760px 380px at 95% 8%, rgba(222,234,245,.8), transparent 60%),
+      var(--paper);
+    background-attachment:fixed;
+  }
+  .dp{font-family:"Playfair Display",ui-serif,Georgia,"Songti SC",serif}
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px}
+  .cap{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:600}
+  .script{font-family:"Playfair Display",ui-serif,Georgia,serif;font-style:italic;font-weight:600}
+
+  /* ---- decorations ---- */
+  .tape{
+    position:absolute;width:92px;height:25px;
+    background:rgba(231,163,181,.42);
+    border-left:1.5px dashed rgba(255,255,255,.85);border-right:1.5px dashed rgba(255,255,255,.85);
+  }
+  .tape.blue{background:rgba(158,188,220,.42)}
+  .stripe{background:repeating-linear-gradient(90deg,var(--blues) 0 9px,var(--white) 9px 18px)}
+  .stripe-pink{background:repeating-linear-gradient(90deg,var(--pinks) 0 9px,var(--white) 9px 18px)}
+
+  /* ---- masthead ---- */
+  .mast{border-bottom:1px solid var(--line);position:relative}
+  .mast::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:5px;
+    background:repeating-linear-gradient(90deg,var(--blues) 0 8px,var(--pinks) 8px 16px);opacity:.75}
+  .mastin{max-width:880px;margin:0 auto;padding:13px 20px;display:flex;align-items:center;gap:12px}
+  .mastin .cap{color:var(--ink2)}
+  .star{color:var(--pink)}
+  .barcode{margin-left:auto;width:62px;height:20px;opacity:.35;
+    background:repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px 3px,var(--ink) 3px 5px,transparent 5px 6px,var(--ink) 6px 7px,transparent 7px 10px)}
+
+  .view{display:none;padding:32px 0 80px;animation:fade .3s ease}
+  .view.on{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+  /* ---- cover ---- */
+  .cover{position:relative;background:var(--white);border-radius:26px;padding:42px 34px 46px;box-shadow:var(--shadow);margin-bottom:34px;overflow:hidden}
+  .cover::after{content:"";position:absolute;inset:9px;border:1px solid var(--line);border-radius:19px;pointer-events:none}
+  .cover .band{position:absolute;left:0;right:0;bottom:0;height:13px}
+  .cover .t1{top:-8px;left:40px;transform:rotate(-5deg)}
+  .cover .t2{top:-10px;right:56px;transform:rotate(6deg)}
+  .cover .stampline{display:flex;align-items:center;gap:12px;color:var(--ink3);margin-bottom:16px;position:relative}
+  .cover h1{margin:0;font-size:clamp(33px,6.6vw,60px);line-height:1.18;letter-spacing:.01em;color:var(--deep);position:relative}
+  .cover h1 .n{font-style:normal;font-weight:600}
+  .rule{display:flex;align-items:center;gap:10px;margin:18px 0 14px;color:var(--pink)}
+  .rule i{flex:1;height:1px;background:var(--line);display:block}
+  .cover .sub{margin:0;color:var(--ink2);font-size:13.5px}
+
+  /* ---- folders ---- */
+  .folders{display:grid;grid-template-columns:repeat(auto-fit,minmax(238px,1fr));gap:18px}
+  .folder{position:relative;border:none;padding:0;background:transparent;font:inherit;cursor:pointer;display:block;width:100%;text-align:left}
+  .folder .body{
+    background:var(--white);border:1px solid var(--line);border-radius:16px;overflow:hidden;
+    box-shadow:var(--shadow);transition:transform .2s ease;display:block;
+  }
+  .folder:hover .body{transform:translateY(-3px)}
+  .folder .flap{display:block;background:var(--f);padding:9px 16px;color:#523C44;position:relative;z-index:1}
+  .folder .flap::after{
+    content:"";position:absolute;left:0;right:0;top:100%;height:24px;background:var(--f);
+    clip-path:polygon(0 0,100% 0,50% 100%);
+  }
+  .folder .seal{
+    position:absolute;left:50%;top:calc(100% + 17px);transform:translate(-50%,-50%);
+    width:15px;height:15px;border-radius:50%;background:var(--white);border:1px solid var(--line);
+    display:grid;place-items:center;font-size:8px;color:var(--pink);z-index:2;
+  }
+  .folder .inner{display:flex;flex-direction:column;padding:34px 16px 15px;min-height:128px}
+  .folder h3{margin:0 0 4px;font-size:17px;font-weight:500;color:var(--deep)}
+  .folder .meta{font-size:12.5px;color:var(--ink2);margin:0 0 12px;line-height:1.55}
+  .folder .num{margin-top:auto;display:flex;align-items:baseline;gap:6px;border-top:1px dotted var(--line);padding-top:9px}
+  .folder .big{font-size:21px;line-height:1.1;color:var(--ink)}
+  .folder .small{font-size:11px;color:var(--ink3)}
+
+  /* ---- inner pages ---- */
+  .back{display:inline-flex;align-items:center;gap:5px;background:var(--white);border:1px solid var(--line);border-radius:999px;font:inherit;color:var(--ink2);cursor:pointer;padding:5px 15px;margin-bottom:14px;font-size:12.5px}
+  .back:hover{color:var(--deep);border-color:var(--pink)}
+  .letter{background:var(--white);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow)}
+  .lflap{background:var(--f);padding:11px 24px;color:#523C44;position:relative;z-index:1}
+  .lflap::after{
+    content:"";position:absolute;left:0;right:0;top:100%;height:34px;background:var(--f);
+    clip-path:polygon(0 0,100% 0,50% 100%);
+  }
+  .letter > .sheet{padding:54px 24px 28px}
+  h2{font-size:clamp(24px,4vw,33px);margin:0 0 8px;font-weight:600;color:var(--deep);line-height:1.3}
+  .lede{color:var(--ink2);margin:0 0 24px;font-size:13.5px;max-width:58ch}
+  .sechead{display:flex;align-items:center;gap:9px;margin:32px 0 14px;color:var(--ink3)}
+  .sechead i{flex:1;height:1px;background:var(--line2);display:block}
+  .sechead:first-child{margin-top:0}
+
+  /* ---- bits ---- */
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:9px}
+  .stat{background:var(--cream);border-radius:13px;padding:12px 13px;border:1px solid var(--line2)}
+  .stat b{display:block;font-size:23px;font-weight:600;line-height:1.15;color:var(--deep)}
+  .stat span{display:block;font-size:11px;color:var(--ink2);margin-top:1px}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(212px,1fr));gap:11px}
+  .card{background:var(--cream);border:1px solid var(--line2);border-radius:14px;padding:15px 16px}
+  .card h3{margin:0 0 4px;font-size:15px;font-weight:600}
+  .card p{margin:0;font-size:12.5px;color:var(--ink2)}
+  .card .tag{display:block;color:var(--pink);margin-bottom:7px}
+  .card a{color:var(--deep);text-decoration:none;border-bottom:1.5px solid var(--pinks);padding-bottom:1px}
+  .card a:hover{border-color:var(--pink)}
+  .link-row{margin-top:9px;font-size:12px;word-break:break-all}
+  .pending{display:inline-block;font-size:10.5px;color:var(--ink3);border:1px dashed var(--line);border-radius:999px;padding:2px 9px;margin-top:8px}
+
+  /* ID-card rows */
+  .idcard{background:var(--cream);border:1px solid var(--line);border-radius:14px;padding:4px 16px}
+  .idrow{display:flex;align-items:baseline;gap:8px;padding:9px 0;border-bottom:1px dotted var(--line)}
+  .idrow:last-child{border-bottom:none}
+  .idrow .k{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);white-space:nowrap}
+  .idrow .dots{flex:1;border-bottom:1px dotted var(--line);transform:translateY(-3px)}
+  .idrow .v{font-size:13.5px;font-weight:500}
+
+  .tl{position:relative;padding-left:19px}
+  .tl::before{content:"";position:absolute;left:3px;top:8px;bottom:8px;width:1px;background:var(--line)}
+  .ev{position:relative;padding:9px 0;border-bottom:1px dotted var(--line2)}
+  .ev:last-child{border-bottom:none}
+  .ev::before{content:"";position:absolute;left:-19px;top:17px;width:7px;height:7px;border-radius:50%;background:var(--f)}
+  .ev .d{font-size:10.5px;color:var(--ink3);letter-spacing:.08em}
+  .ev .t{font-weight:600;font-size:13.5px}
+  .ev .p{font-size:12px;color:var(--ink2)}
+  .ev .pay{float:right;font-size:11.5px;color:var(--pink);font-weight:600}
+
+  .chips{display:flex;flex-wrap:wrap;gap:7px}
+  .chip{background:var(--pinks);border-radius:999px;padding:5px 13px;font-size:12.5px;color:#7C4F5D}
+  .chip.b{background:var(--blues);color:#4A6682}
+
+  .bk{display:flex;gap:12px;padding:13px 0;border-bottom:1px dotted var(--line2)}
+  .bk:last-child{border-bottom:none}
+  .bk .n{flex:0 0 auto;width:25px;height:25px;border-radius:50%;background:var(--pinks);color:var(--deep);display:grid;place-items:center;font-size:10.5px;font-weight:700;margin-top:4px}
+  .bk h3{margin:0 0 1px;font-size:14.5px}
+  .bk p{margin:0;font-size:12.5px;color:var(--ink2)}
+
+  .bigtotal{
+    background:linear-gradient(135deg,var(--pinks),var(--blues));
+    border-radius:18px;padding:22px 24px;margin:0 0 16px;position:relative;overflow:hidden;
+  }
+  .bt-main{display:flex;align-items:baseline;gap:10px}
+  .bt-cur{color:#6D5560;opacity:.8}
+  .bt-num{font-size:clamp(34px,7vw,56px);line-height:1.05;color:#6B3F50;letter-spacing:-.02em;font-weight:600}
+  .bt-sub{margin-top:4px;font-size:13.5px;color:#6D5560}
+  .bt-sub b{font-size:15px;color:#6B3F50}
+  .bt-sub span{font-size:12px;opacity:.75}
+  .bt-split{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+  .bt-split > div{flex:1;min-width:132px;background:rgba(255,253,252,.72);border-radius:12px;padding:10px 13px}
+  .bt-split span{display:block;color:#8A7079;margin-bottom:2px}
+  .bt-split b{display:block;font-size:18px;color:#5E3B49}
+  .bt-split i{display:block;font-style:normal;font-size:11.5px;color:#8A7079;margin-top:1px}
+  .idrow .v small{font-size:11.5px;color:var(--ink3)}
+
+  /* ---- monthly chart ---- */
+  .chartwrap{position:relative}
+  .legend{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:14px}
+  .legend span{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--ink2)}
+  .legend i{width:11px;height:11px;border-radius:3px;display:block}
+  .plot{position:relative;height:200px;display:flex;align-items:flex-end;gap:7px;padding-left:40px;border-bottom:1px solid var(--line)}
+  .gridline{position:absolute;left:40px;right:0;border-top:1px dashed var(--line2);pointer-events:none}
+  .gridline b{position:absolute;left:-40px;top:-8px;font-size:10px;color:var(--ink3);font-weight:400}
+  .col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;position:relative;z-index:1}
+  .col .val{font-size:10.5px;color:var(--ink2);margin-bottom:3px;white-space:nowrap}
+  .stack{width:100%;max-width:46px;display:flex;flex-direction:column-reverse;border-radius:5px 5px 0 0;overflow:hidden}
+  .seg{width:100%;cursor:default}
+  .seg + .seg{margin-bottom:2px}
+  .xaxis{display:flex;gap:7px;padding-left:40px;margin-top:7px}
+  .xaxis span{flex:1;text-align:center;font-size:11px;color:var(--ink3)}
+  .tip{
+    position:absolute;z-index:5;pointer-events:none;opacity:0;transition:opacity .12s;
+    background:var(--ink);color:#FFFDFC;border-radius:9px;padding:7px 11px;font-size:11.5px;line-height:1.6;white-space:nowrap;
+    transform:translate(-50%,-112%);
+  }
+  .tip.on{opacity:1}
+  .tableview{margin-top:12px}
+  .tableview summary{cursor:pointer;color:var(--ink3);font-size:11px;letter-spacing:.14em}
+  .tableview summary:hover{color:var(--deep)}
+  .tableview table{width:100%;border-collapse:collapse;margin-top:10px;font-size:12.5px}
+  .tableview th,.tableview td{padding:6px 8px;border-bottom:1px dotted var(--line2);text-align:right}
+  .tableview th:first-child,.tableview td:first-child{text-align:left}
+  .tableview th{color:var(--ink3);font-weight:600;font-size:11px}
+  .tableview td{color:var(--ink2)}
+  .tableview tr:last-child td{font-weight:600;color:var(--ink);border-bottom:none}
+  .askbox{background:var(--blues);border-radius:14px;padding:15px 17px;margin-top:20px}
+  .askbox h3{margin:0 0 4px;font-size:13px;color:#4A6682}
+  .askbox ul{margin:5px 0 0;padding-left:17px;font-size:12.5px;color:#55707F}
+  .askbox p{margin:3px 0 0;font-size:12.5px;color:#55707F}
+
+  /* ---- life moments ---- */
+  .moments{display:grid;grid-template-columns:repeat(auto-fit,minmax(236px,1fr));gap:16px}
+  .moment{background:var(--cream);border:1px solid var(--line2);border-radius:16px;padding:9px 9px 13px;position:relative}
+  .frame{
+    background:var(--white);padding:8px 8px 0;border-radius:4px;
+    box-shadow:0 1px 3px rgba(120,80,90,.1);position:relative;
+  }
+  .frame::before{
+    content:"";position:absolute;left:0;right:0;top:0;height:4px;
+    background:repeating-linear-gradient(90deg,var(--pinks) 0 7px,var(--blues) 7px 14px);
+    border-radius:4px 4px 0 0;
+  }
+  .frame .ph{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:var(--line2);border-radius:2px}
+  .frame .empty{
+    width:100%;aspect-ratio:4/5;border-radius:2px;background:var(--blues);
+    display:grid;place-items:center;color:#7F9ABA;font-size:12px;cursor:pointer;text-align:center;padding:10px;
+  }
+  .frame .empty:hover{background:#D2E2F1}
+  .frame .capline{padding:7px 2px 8px;text-align:center;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3)}
+  .moment h3{margin:11px 2px 2px;font-size:15px;color:var(--deep)}
+  .moment .mm{margin:0 2px 7px;font-size:11.5px;color:var(--ink3)}
+  .moment textarea{
+    width:100%;border:none;background:transparent;resize:vertical;min-height:62px;
+    font:inherit;font-size:12.5px;color:var(--ink2);line-height:1.7;padding:7px 8px;border-radius:9px;
+    background-image:repeating-linear-gradient(transparent 0 21px, var(--line2) 21px 22px);
+  }
+  .moment textarea:focus{outline:none;background-color:var(--white)}
+  .mrow{display:flex;gap:6px;align-items:center;margin-top:6px;padding:0 2px}
+  .mini{background:var(--white);border:1px solid var(--line);border-radius:999px;font:inherit;font-size:11px;color:var(--ink2);padding:3px 11px;cursor:pointer}
+  .mini:hover{border-color:var(--pink);color:var(--deep)}
+  .saved{font-size:11px;color:var(--pink);opacity:0;transition:opacity .25s}
+  .saved.on{opacity:1}
+
+  /* ---- diary ---- */
+  .paper{
+    position:relative;background:var(--white);border-radius:5px;padding:26px 24px 22px 56px;
+    box-shadow:var(--shadow);
+    background-image:repeating-linear-gradient(transparent 0 27px, #EEE6E7 27px 28px);
+    background-position:0 42px;
+  }
+  .paper::before{content:"";position:absolute;left:38px;top:0;bottom:0;width:1px;background:var(--pink);opacity:.45}
+  .paper::after{
+    content:"";position:absolute;left:13px;top:46px;width:11px;height:11px;border-radius:50%;
+    background:var(--blues);box-shadow:0 44px 0 var(--blues),0 88px 0 var(--blues),0 132px 0 var(--blues);
+  }
+  .paper .dline{display:flex;align-items:baseline;gap:10px;margin-bottom:12px}
+  .paper .dline .t{font-size:19px;color:var(--deep)}
+  .paper .dline .dt{font-size:11px;color:var(--ink3);margin-left:auto}
+  .paper .txt{font-size:14px;line-height:28px;color:var(--ink);white-space:pre-wrap;word-break:break-word}
+  .paper .acts{display:flex;gap:6px;margin-top:14px}
+  .entry{margin-bottom:20px}
+
+  .writer{background:var(--white);border-radius:5px;padding:20px 22px 18px 50px;box-shadow:var(--shadow);position:relative;margin-bottom:22px}
+  .writer::before{content:"";position:absolute;left:34px;top:0;bottom:0;width:1px;background:var(--pink);opacity:.45}
+  .writer input.ttl{width:100%;border:none;background:transparent;font:inherit;font-size:17px;color:var(--deep);padding:0 0 9px;border-bottom:1px dotted var(--line);margin-bottom:9px}
+  .writer input.ttl:focus{outline:none}
+  .writer textarea{
+    width:100%;border:none;background:transparent;resize:vertical;min-height:150px;
+    font:inherit;font-size:14px;line-height:28px;color:var(--ink);padding:0;
+    background-image:repeating-linear-gradient(transparent 0 27px, #F1E9EA 27px 28px);
+  }
+  .writer textarea:focus{outline:none}
+  .wrow{display:flex;gap:7px;align-items:center;margin-top:12px}
+
+  input[type=text],select,textarea{font-family:inherit}
+  .addrow{display:flex;gap:7px;margin-top:12px;flex-wrap:wrap}
+  .fld{background:var(--cream);border:1px solid var(--line);color:var(--ink);border-radius:11px;padding:9px 12px;font:inherit;font-size:13.5px}
+  .fld:focus{outline:none;border-color:var(--pink)}
+  input.fld[type=text]{flex:1;min-width:160px}
+  .btn{background:var(--deep);color:#fff;border:none;border-radius:11px;padding:9px 18px;font:inherit;font-size:13.5px;cursor:pointer}
+  .btn:hover{opacity:.9}
+  .btn.ghost{background:var(--white);color:var(--ink2);border:1px solid var(--line)}
+  .btn.ghost:hover{color:var(--deep);border-color:var(--pink)}
+
+  /* goals */
+  .yearblock{background:var(--cream);border:1px solid var(--line2);border-radius:15px;padding:17px;margin-bottom:13px}
+  .yearhead{display:flex;align-items:baseline;gap:9px;margin-bottom:8px}
+  .yearhead h3{font-size:20px;margin:0;color:var(--deep)}
+  .yearhead .prog{font-size:11.5px;color:var(--ink3);margin-left:auto}
+  .bar{height:5px;background:var(--line2);border-radius:5px;overflow:hidden;margin-bottom:11px}
+  .bar i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,var(--pink),var(--blue));width:0;transition:width .4s}
+  ul.goals{list-style:none;margin:0;padding:0}
+  ul.goals li{display:flex;align-items:flex-start;gap:9px;padding:7px 0;border-bottom:1px dotted var(--line2)}
+  ul.goals li:last-child{border-bottom:none}
+  ul.goals li.done .gtext{color:var(--ink3);text-decoration:line-through;text-decoration-color:var(--line)}
+  .tick{flex:0 0 auto;width:18px;height:18px;margin-top:4px;border-radius:6px;border:1.5px solid var(--line);background:var(--white);cursor:pointer;display:grid;place-items:center;color:transparent;font-size:10px;padding:0}
+  .tick:hover{border-color:var(--pink)}
+  .tick.on{background:var(--pink);border-color:var(--pink);color:#fff}
+  .gtext{flex:1;font-size:13.5px}
+  .gnote{display:block;font-size:11px;color:var(--ink3);margin-top:1px}
+  .del{background:none;border:none;color:var(--line);cursor:pointer;font-size:15px;padding:0 2px}
+  .del:hover{color:var(--pink)}
+
+  /* photos */
+  .drop{border:1.5px dashed var(--line);border-radius:14px;padding:28px 18px;text-align:center;color:var(--ink2);font-size:13px;cursor:pointer;background:var(--cream)}
+  .drop:hover,.drop.over{border-color:var(--pink);color:var(--deep)}
+  .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(142px,1fr));gap:15px;margin-top:16px}
+  figure{margin:0;background:var(--white);padding:8px 8px 0;border-radius:4px;box-shadow:0 1px 3px rgba(120,80,90,.12);position:relative;transform:rotate(-.8deg)}
+  figure:nth-child(even){transform:rotate(.9deg)}
+  figure img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:var(--line2);border-radius:2px}
+  figcaption{padding:7px 2px 9px;font-size:11px;color:var(--ink2);text-align:center}
+  figure .x{position:absolute;top:3px;right:3px;background:rgba(255,255,255,.9);border:1px solid var(--line);color:var(--ink3);width:22px;height:22px;border-radius:50%;cursor:pointer;font-size:11px;line-height:1}
+
+  .note{font-size:11.5px;color:var(--ink3);margin-top:10px}
+  .offline{background:var(--blues);border-radius:13px;padding:12px 15px;color:#4A6682;font-size:12.5px}
+  footer{padding:6px 0 48px;color:var(--ink3);text-align:center}
+  .hide{display:none !important}
+  @media(max-width:560px){
+    .ev .pay{float:none;display:block}
+    .letter > .sheet{padding:46px 15px 20px}
+    .cover{padding:32px 20px 26px}
+    .paper{padding:22px 16px 18px 44px}
+    .paper::before{left:28px}
+    .paper::after{left:9px}
+    .writer{padding:18px 16px 16px 40px}
+    .writer::before{left:26px}
+  }
+</style>
+</head>
+<body>
+
+<div class="mast"><div class="mastin">
+  <span class="cap">你的名字</span><span class="star">✦</span>
+  <span class="cap" style="color:var(--ink3)">2026</span>
+  <span class="barcode"></span>
+</div></div>
+
+<div class="view on" id="v-home"><div class="wrap">
+  <div class="cover">
+    <span class="tape t1"></span><span class="tape blue t2"></span>
+    <div class="stampline"><span class="cap">Year Book</span><span class="cap">2026.01 — 2026.12</span></div>
+    <h1 class="script">我的 <span class="n dp">2026</span> 年度总结</h1>
+    <div class="rule"><i></i>✿<i></i></div>
+    <p class="sub">工作 · 收入 · 学业与比赛 · 作品 · 生活 · 目标 · 照片 · 日记</p>
+    <span class="band stripe"></span>
+  </div>
+  <div class="folders" id="folders"></div>
+</div></div>
+
+<div class="view" id="v-overview"><div class="wrap">
+  <button class="back">← 回到目录</button>
+  <div class="letter" style="--f:var(--pinks)">
+    <div class="lflap cap">Overview</div><div class="sheet">
+    <h2 class="script">这一年的数字</h2>
+    <p class="lede">把今年最想记住的数字放这里。</p>
+    <div class="stats">
+      <div class="stat"><b class="dp">00</b><span>说明文字</span></div>
+      <div class="stat"><b class="dp">00</b><span>说明文字</span></div>
+      <div class="stat"><b class="dp">00</b><span>说明文字</span></div>
+      <div class="stat"><b class="dp">0.00</b><span>说明文字</span></div>
+      <div class="stat"><b class="dp">0,000</b><span>说明文字</span></div>
+      <div class="stat"><b class="dp">00</b><span>说明文字</span></div>
+    </div>
+
+    <div class="sechead cap">今年的几个第一次<i></i></div>
+    <div class="bk"><div class="n">01</div><div><h3>第一次做到的事</h3><p>一两句话说明。</p></div></div>
+    <div class="bk"><div class="n">02</div><div><h3>第一次做到的事</h3><p>一两句话说明。</p></div></div>
+    <div class="bk"><div class="n">03</div><div><h3>第一次做到的事</h3><p>一两句话说明。</p></div></div>
+  </div></div>
+</div></div>
+
+<div class="view" id="v-work"><div class="wrap">
+  <button class="back">← 回到目录</button>
+  <div class="letter" style="--f:var(--blues)">
+    <div class="lflap cap">Work Log</div><div class="sheet">
+    <h2 class="script">今年做过的工作</h2>
+    <p class="lede">兼职、实习、接的案子 —— 看你想记什么。</p>
+    <div class="grid">
+      <div class="card"><span class="tag cap">00 次</span><h3>职位 / 角色 A</h3><p>做了什么。</p></div>
+      <div class="card"><span class="tag cap">00 次</span><h3>职位 / 角色 B</h3><p>做了什么。</p></div>
+    </div>
+
+    <div class="sechead cap">去过的地方<i></i></div>
+    <div class="idcard">
+      <div class="idrow"><span class="k">地区 A</span><span class="dots"></span><span class="v">0 次 · 地点名</span></div>
+      <div class="idrow"><span class="k">地区 B</span><span class="dots"></span><span class="v">0 次 · 地点名</span></div>
+    </div>
+
+    <div class="sechead cap">全年记录<i></i></div>
+    <div class="tl" id="timeline" style="--f:var(--blue)"></div>
+    <p class="note">这一条时间轴的内容在 index.html 里的 <code>const EVENTS</code>。</p>
+  </div></div>
+</div></div>
+
+<div class="view" id="v-money"><div class="wrap">
+  <button class="back">← 回到目录</button>
+  <div class="letter" style="--f:var(--mint)">
+    <div class="lflap cap">Income</div><div class="sheet">
+    <h2 class="script">今年总共赚了</h2>
+    <div class="bigtotal">
+      <div class="bt-main"><span class="bt-cur cap">MYR</span><span class="bt-num dp">0,000.00</span></div>
+      <div class="bt-sub">≈ <b class="dp">USD 000.00</b>　<span>1 月 – 12 月 · 12 个月 · 按 1 USD = 4.10 MYR 换算</span></div>
+      <div class="bt-split">
+        <div><span class="cap">已经收到</span><b class="dp">RM 0,000.00</b><i>≈ USD 000.00</i></div>
+        <div><span class="cap">还没收到</span><b class="dp">RM 000.00</b><i>≈ USD 00.00</i></div>
+      </div>
+    </div>
+    <div class="idcard" style="margin-bottom:6px">
+      <div class="idrow"><span class="k">来源 A</span><span class="dots"></span><span class="v">RM 0,000.00</span></div>
+      <div class="idrow"><span class="k">来源 B</span><span class="dots"></span><span class="v">RM 000.00</span></div>
+      <div class="idrow"><span class="k">来源 C</span><span class="dots"></span><span class="v">RM 000.00　<small>未收</small></span></div>
+    </div>
+
+    <div class="sechead cap">每个月赚多少<i></i></div>
+    <div class="chartwrap">
+      <div class="legend" id="legend"></div>
+      <div class="plot" id="plot"></div>
+      <div class="xaxis" id="xaxis"></div>
+    </div>
+    <div class="idcard" style="margin-top:14px">
+      <div class="idrow"><span class="k">最高</span><span class="dots"></span><span class="v">0 月 · RM 0,000.00</span></div>
+      <div class="idrow"><span class="k">平均</span><span class="dots"></span><span class="v">RM 000.00 / 月</span></div>
+    </div>
+    <details class="tableview"><summary class="cap">看表格</summary><table id="monthtable"></table></details>
+    <p class="note" style="margin-top:16px">图表数据在 <code>const MONTHS</code>，三条的名字和颜色在 <code>const SERIES</code>。</p>
+  </div></div>
+</div></div>
+
+<div class="view" id="v-study"><div class="wrap">
+  <button class="back">← 回到目录</button>
+  <div class="letter" style="--f:var(--butter)">
+    <div class="lflap cap">Study</div><div class="sheet">
+    <h2 class="script">学业 & 比赛</h2>
+    <p class="lede">成绩、课程、参加过的比赛。</p>
+    <div class="grid">
+      <div class="card"><span class="tag cap">学业</span><h3>GPA 0.00</h3><p>说明。</p></div>
+      <div class="card"><span class="tag cap">课程</span><h3>学到的东西</h3><p>说明。</p></div>
+    </div>
+
+    <div class="sechead cap">参加过的比赛<i></i></div>
+    <div class="grid">
+      <div class="card"><span class="tag cap">2026 · 0 月</span><h3>比赛名字</h3><p>你负责什么。</p><span class="pending">Demo link 待补</span></div>
+      <div class="card"><span class="tag cap">2026 · 0 月</span><h3>比赛名字</h3><p>你负责什么。</p><span class="pending">Demo link 待补</span></div>
+    </div>
+  </div></div>
+</div></div>
+
+<div class="view" id="v-build"><div class="wrap">
+  <button class="back">← 回到目录</button>
+  <div class="letter" style="--f:var(--blues)">
+    <div class="lflap cap">Built</div><div class="sheet">
+    <h2 class="script">今年做出来的东西</h2>
+    <p class="lede">上线的、还在做的，都放这里。</p>
+
+    <div class="sechead cap">已上线<i></i></div>
+    <div class="grid">
+      <div class="card">
+        <span class="tag cap">上线</span><h3>作品名字</h3><p>一两句话说明。</p>
+        <div class="link-row"><a href="https://example.com" target="_blank" rel="noopener">example.com</a></div>
+      </div>
+      <div class="card"><span class="tag cap">上线</span><h3>作品名字</h3><p>说明。</p><span class="pending">Link 待补</span></div>
+    </div>
+
+    <div class="sechead cap">进行中<i></i></div>
+    <div class="grid">
+      <div class="card"><span class="tag cap">进行中</span><h3>作品名字</h3><p>说明。</p></div>
+      <div class="card"><span class="tag cap">设计</span><h3>作品名字</h3><p>说明。</p></div>
+    </div>
+  </div></div>
+</div></div>
+
+<div class="view" id="v-life"><div class="wrap">
+  <button class="back">← 回到目录</button>
+  <div class="letter" style="--f:var(--lilac)">
+    <div class="lflap cap">Life</div><div class="sheet">
+    <h2 class="script">今年的生活</h2>
+    <p class="lede">每一张都可以换照片，下面的感想直接打字就会存起来。</p>
+    <div id="lifeOffline" class="offline hide">这一页需要浏览器支持本地存储。</div>
+    <div class="moments" id="moments"></div>
+    <div class="addrow" id="lifeAdd" style="display:none">
+      <input type="text" class="fld" id="lifeTitle" placeholder="再加一件事" maxlength="40">
+      <button class="btn" id="lifeAddBtn">加一张</button>
+    </div>
+    <p class="note">预设的四件事在 <code>const LIFE_SEED</code>。</p>
+  </div></div>
+</div></div>
+
+<div class="view" id="v-diary"><div class="wrap">
+  <button class="back">← 回到目录</button>
+  <div class="letter" style="--f:var(--pinks)">
+    <div class="lflap cap">Diary</div><div class="sheet">
+    <h2 class="script">小小记录，送给这一年的自己</h2>
+    <p class="lede">想到什么写什么。写完按「收起来」就存好了，也可以整本下载保存。</p>
+
+    <div class="writer">
+      <input type="text" class="ttl dp" id="dTitle" placeholder="今天想写点什么…" maxlength="60">
+      <textarea id="dText" placeholder="亲爱的自己，&#10;"></textarea>
+      <div class="wrow">
+        <button class="btn" id="dSave">收起来</button>
+        <button class="btn ghost" id="dClear">清空</button>
+        <span class="saved" id="dSaved">存好了 ✦</span>
+        <button class="btn ghost" id="dDownload" style="margin-left:auto">下载整本日记</button>
+      </div>
+    </div>
+
+    <div id="diaryOffline" class="offline hide">日记需要浏览器支持本地存储。</div>
+    <div id="diaryLoading" class="offline">读取日记中…</div>
+    <div id="diaryList" class="hide"></div>
+  </div></div>
+</div></div>
+
+<div class="view" id="v-goals"><div class="wrap">
+  <button class="back">← 回到目录</button>
+  <div class="letter" style="--f:var(--blues)">
+    <div class="lflap cap">Goals</div><div class="sheet">
+    <h2 class="script">年度目标</h2>
+    <p class="lede">可以直接打勾、加新目标。改动自动存在这台电脑的浏览器里。</p>
+    <div id="goalsOffline" class="offline hide">目标清单需要浏览器支持本地存储。</div>
+    <div id="goalsLoading" class="offline">读取目标清单中…</div>
+    <div id="goalsWrap" class="hide"></div>
+    <div class="addrow" id="addRow" style="display:none">
+      <select class="fld" id="gYear"><option>2027</option><option>2026</option><option>2028</option></select>
+      <input type="text" class="fld" id="gText" placeholder="新目标" maxlength="140">
+      <button class="btn" id="gAdd">加进去</button>
+    </div>
+  </div></div>
+</div></div>
+
+<div class="view" id="v-photos"><div class="wrap">
+  <button class="back">← 回到目录</button>
+  <div class="letter" style="--f:var(--butter)">
+    <div class="lflap cap">Photos</div><div class="sheet">
+    <h2 class="script">照片墙</h2>
+    <p class="lede">丢进来就存在这一页。</p>
+    <div id="photoOffline" class="offline hide">照片上传需要浏览器支持 IndexedDB。</div>
+    <div class="drop" id="drop">点这里选照片，或直接拖进来 · JPG / PNG / WebP</div>
+    <input type="file" id="file" accept="image/*" multiple class="hide">
+    <div class="gal" id="gal"></div>
+    <p class="note" id="photoNote"></p>
+  </div></div>
+</div></div>
+
+<input type="file" id="lifeFile" accept="image/*" class="hide">
+<footer class="cap">✦ 2026</footer>
+
+<script>
+/* ================= router ================= */
+const FOLDERS = [
+  // [页面 id, 封口上的英文标签, 中文标题, 一句说明, 大数字, 小字, 颜色]
+  // 颜色可选：pinks / blues / butter / lilac / mint / cream
+  ["overview","Overview","总览","这一年的数字，和几个第一次","00","个里程碑","pinks"],
+  ["work","Work Log","工作","今年做过的工作 / 项目","00","份工作","blues"],
+  ["money","Income","收入","每一笔收入、来源和月份","0,000","今年总收入","mint"],
+  ["study","Study","学业 & 比赛","成绩、课程、比赛","0.00","GPA","butter"],
+  ["build","Built","作品","做出来的东西","0","个作品","blues"],
+  ["life","Life","生活","今年生活里的大事","0","件事","lilac"],
+  ["diary","Diary","日记","写给这一年的自己","✎","可以写","pinks"],
+  ["goals","Goals","目标","今年回顾 + 明年要做的事","✓","可以打勾","blues"],
+  ["photos","Photos","照片","今年的照片都放这里","+","上传照片","butter"]
+];
+(function(){
+  const box = document.getElementById("folders");
+  FOLDERS.forEach(function(f){
+    const b = document.createElement("button");
+    b.className = "folder"; b.style.setProperty("--f", "var(--" + f[6] + ")");
+    const body = document.createElement("span"); body.className = "body";
+    const flap = document.createElement("span"); flap.className = "flap cap"; flap.textContent = f[1];
+    const seal = document.createElement("span"); seal.className = "seal"; seal.textContent = "✦";
+    flap.appendChild(seal);
+    const inner = document.createElement("span"); inner.className = "inner";
+    const h = document.createElement("h3"); h.className = "script"; h.textContent = f[2];
+    const m = document.createElement("p"); m.className = "meta"; m.textContent = f[3];
+    const num = document.createElement("span"); num.className = "num";
+    const big = document.createElement("span"); big.className = "big dp"; big.textContent = f[4];
+    const sm = document.createElement("span"); sm.className = "small"; sm.textContent = f[5];
+    num.appendChild(big); num.appendChild(sm);
+    inner.appendChild(h); inner.appendChild(m); inner.appendChild(num);
+    body.appendChild(flap); body.appendChild(inner); b.appendChild(body);
+    b.onclick = function(){ location.hash = f[0]; show(f[0]); };
+    box.appendChild(b);
+  });
+  document.querySelectorAll(".back").forEach(function(btn){
+    btn.onclick = function(){ location.hash = ""; show("home"); };
+  });
+  window.addEventListener("hashchange", function(){
+    const h = (location.hash || "").replace("#","");
+    show(document.getElementById("v-" + h) ? h : "home");
+  });
+  const start = (location.hash || "").replace("#","");
+  if(start && document.getElementById("v-" + start)) show(start);
+})();
+function show(name){
+  document.querySelectorAll(".view").forEach(function(v){ v.classList.toggle("on", v.id === "v-" + name); });
+  window.scrollTo({top:0,behavior:"instant"});
+}
+
+/* ================= shifts ================= */
+const EVENTS = [
+  // ["月-日", "标题", "说明", 金额]
+  ["01-15","示例项目 A","地点 · 规模 · 你做了什么",120],
+  ["03-02","示例项目 B","地点 · 规模 · 你做了什么",300],
+  ["06-20","示例项目 C","地点 · 规模 · 你做了什么",180],
+  ["09-11","示例项目 D","地点 · 规模 · 你做了什么",240],
+  ["11-27","示例项目 E","地点 · 规模 · 你做了什么",300]
+];
+(function(){
+  const tl = document.getElementById("timeline");
+  EVENTS.forEach(function(e){
+    const d = document.createElement("div"); d.className = "ev";
+    const pay = document.createElement("span"); pay.className = "pay"; pay.textContent = "RM" + e[3];
+    const dt = document.createElement("div"); dt.className = "d"; dt.textContent = "2026 · " + e[0];
+    const t = document.createElement("div"); t.className = "t"; t.textContent = e[1];
+    const p = document.createElement("div"); p.className = "p"; p.textContent = e[2];
+    d.appendChild(pay); d.appendChild(dt); d.appendChild(t); d.appendChild(p);
+    tl.appendChild(d);
+  });
+})();
+
+/* ================= monthly income chart ================= */
+const MONTHS = [
+  // ["月份", 来源1, 来源2, 来源3]  —— 三个数字对应下面 SERIES 的三条
+  ["1 月", 120, 0, 0],
+  ["2 月", 0, 0, 0],
+  ["3 月", 300, 0, 0],
+  ["4 月", 0, 0, 0],
+  ["5 月", 180, 0, 0],
+  ["6 月", 240, 400, 0],
+  ["7 月", 0, 600, 80],
+  ["8 月", 300, 500, 0],
+  ["9 月", 420, 800, 120],
+  ["10 月", 260, 700, 0],
+  ["11 月", 300, 900, 200],
+  ["12 月", 180, 0, 0]
+];
+const SERIES = [
+  // ["名字", 颜色, 对应 MONTHS 里第几个数字]
+  // 这三个颜色已经验过色盲安全，换色记得重新检查对比度
+  ["收入来源 A", "#C4607E", 2],
+  ["收入来源 B", "#5080B8", 1],
+  ["其他", "#C9983F", 3]
+];
+const MAXY = 1500, GRID = [500, 1000];  // 图表的 Y 轴上限和格线
+function rm(n){ return "RM " + n.toLocaleString("en-MY", {minimumFractionDigits:2, maximumFractionDigits:2}); }
+(function(){
+  const plot = document.getElementById("plot");
+  if(!plot) return;
+  const legend = document.getElementById("legend"), xaxis = document.getElementById("xaxis");
+  SERIES.forEach(function(s){
+    const w = document.createElement("span");
+    const i = document.createElement("i"); i.style.background = s[1];
+    const t = document.createElement("span"); t.textContent = s[0];
+    w.appendChild(i); w.appendChild(t); legend.appendChild(w);
+  });
+  GRID.forEach(function(g){
+    const line = document.createElement("div"); line.className = "gridline";
+    line.style.bottom = (g / MAXY * 100) + "%";
+    const b = document.createElement("b"); b.textContent = (g / 1000) + "k";
+    line.appendChild(b); plot.appendChild(line);
+  });
+  const tip = document.createElement("div"); tip.className = "tip";
+  plot.parentElement.appendChild(tip);
+  function showTip(e, lines){
+    tip.textContent = "";
+    lines.forEach(function(line, n){
+      if(n) tip.appendChild(document.createElement("br"));
+      tip.appendChild(document.createTextNode(line));
+    });
+    const box = tip.parentElement.getBoundingClientRect();
+    const r = e.currentTarget.getBoundingClientRect();
+    tip.style.left = (r.left - box.left + r.width / 2) + "px";
+    tip.style.top = (r.top - box.top) + "px";
+    tip.classList.add("on");
+  }
+  MONTHS.forEach(function(m){
+    const total = m[1] + m[2] + m[3];
+    const col = document.createElement("div"); col.className = "col";
+    const val = document.createElement("div"); val.className = "val";
+    val.textContent = total >= 1000 ? (total / 1000).toFixed(1) + "k" : String(Math.round(total));
+    const stack = document.createElement("div"); stack.className = "stack";
+    stack.style.height = (total / MAXY * 100) + "%";
+    SERIES.forEach(function(s){
+      const v = m[s[2]];
+      if(!v) return;
+      const seg = document.createElement("div"); seg.className = "seg";
+      seg.style.background = s[1];
+      seg.style.height = (v / total * 100) + "%";
+      seg.onmouseenter = function(e){ showTip(e, [m[0] + " · " + s[0], rm(v)]); };
+      seg.onmouseleave = function(){ tip.classList.remove("on"); };
+      stack.appendChild(seg);
+    });
+    col.appendChild(val); col.appendChild(stack); plot.appendChild(col);
+    const x = document.createElement("span"); x.textContent = m[0]; xaxis.appendChild(x);
+  });
+  const tbl = document.getElementById("monthtable");
+  const head = document.createElement("tr");
+  ["月份", SERIES[1][0], SERIES[0][0], SERIES[2][0], "合计"].forEach(function(h){
+    const th = document.createElement("th"); th.textContent = h; head.appendChild(th);
+  });
+  tbl.appendChild(head);
+  let sum = [0, 0, 0];
+  MONTHS.forEach(function(m){
+    const tr = document.createElement("tr");
+    const total = m[1] + m[2] + m[3];
+    sum[0] += m[1]; sum[1] += m[2]; sum[2] += m[3];
+    [m[0], rm(m[1]), m[2] ? rm(m[2]) : "—", m[3] ? rm(m[3]) : "—", rm(total)].forEach(function(c){
+      const td = document.createElement("td"); td.textContent = c; tr.appendChild(td);
+    });
+    tbl.appendChild(tr);
+  });
+  const foot = document.createElement("tr");
+  ["合计", rm(sum[0]), rm(sum[1]), rm(sum[2]), rm(sum[0] + sum[1] + sum[2])].forEach(function(c){
+    const td = document.createElement("td"); td.textContent = c; foot.appendChild(td);
+  });
+  tbl.appendChild(foot);
+})();
+
+/* ================= shared ================= */
+let DB = null, ASSETS = null;
+let goalDocs = [], photoDocs = [], lifeDocs = [], diaryDocs = [];
+function esc(v){ return v == null ? "" : String(v); }
+function nid(p){ return p + Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
+function flash(el){ el.classList.add("on"); setTimeout(function(){ el.classList.remove("on"); }, 1400); }
+
+/* ================= life ================= */
+const LIFE_SEED = [
+  // ["id", "标题", "日期 / 金额之类的小字", "预设的感想（可以留空）", 排序]
+  ["l1","第一件事","2026 年 1 月","点这里写感想，打完字自动存。",1],
+  ["l2","第二件事","2026 年 4 月","",2],
+  ["l3","第三件事","2026 年 7 月","",3],
+  ["l4","第四件事","2026 年 10 月","",4]
+];
+let lifeUploadTarget = null;
+function renderLife(){
+  const box = document.getElementById("moments");
+  const byId = {};
+  lifeDocs.forEach(function(d){ byId[d.id] = d; });
+  const list = LIFE_SEED.map(function(s){
+    const d = byId[s[0]];
+    return { id:s[0], title:(d && d.data.title) || s[1], meta:(d && d.data.meta) || s[2],
+             text:(d && typeof d.data.text === "string") ? d.data.text : s[3],
+             assetId:(d && d.data.assetId) || "", order:s[4] };
+  });
+  lifeDocs.forEach(function(d){
+    if(LIFE_SEED.some(function(s){ return s[0] === d.id; })) return;
+    list.push({ id:d.id, title:esc(d.data.title), meta:esc(d.data.meta), text:esc(d.data.text),
+                assetId:esc(d.data.assetId), order:d.data.order || 99 });
+  });
+  list.sort(function(a,b){ return a.order - b.order; });
+  box.textContent = "";
+  list.forEach(function(m){
+    const wrapEl = document.createElement("div"); wrapEl.className = "moment";
+    const frame = document.createElement("div"); frame.className = "frame";
+    if(m.assetId){
+      const img = document.createElement("img"); img.className = "ph";
+      img.src = assetSrc(m.assetId); img.alt = m.title; img.loading = "lazy";
+      frame.appendChild(img);
+    }else{
+      const em = document.createElement("div"); em.className = "empty";
+      em.textContent = "＋ 放一张照片";
+      em.onclick = function(){ pickLifePhoto(m); };
+      frame.appendChild(em);
+    }
+    const cl = document.createElement("div"); cl.className = "capline"; cl.textContent = m.meta;
+    frame.appendChild(cl);
+    wrapEl.appendChild(frame);
+
+    const h = document.createElement("h3"); h.className = "script"; h.textContent = m.title;
+    const mm = document.createElement("p"); mm.className = "mm"; mm.textContent = m.meta;
+    const ta = document.createElement("textarea");
+    ta.value = m.text; ta.placeholder = "写一点感想…"; ta.maxLength = 600;
+    const row = document.createElement("div"); row.className = "mrow";
+    const b1 = document.createElement("button"); b1.className = "mini";
+    b1.textContent = m.assetId ? "换照片" : "加照片";
+    b1.onclick = function(){ pickLifePhoto(m); };
+    const sv = document.createElement("span"); sv.className = "saved"; sv.textContent = "存好了 ✦";
+    row.appendChild(b1); row.appendChild(sv);
+    let timer = null;
+    ta.oninput = function(){
+      if(!DB) return;
+      clearTimeout(timer);
+      timer = setTimeout(function(){
+        DB.doc("life/" + m.id).set({ title:m.title, meta:m.meta, text:ta.value, assetId:m.assetId, order:m.order })
+          .then(function(){ flash(sv); }).catch(function(){});
+      }, 700);
+    };
+    wrapEl.appendChild(h); wrapEl.appendChild(mm); wrapEl.appendChild(ta); wrapEl.appendChild(row);
+    box.appendChild(wrapEl);
+  });
+  if(DB) document.getElementById("lifeAdd").style.display = "flex";
+}
+function pickLifePhoto(m){
+  if(!ASSETS || !DB){ alert("需要登录并有编辑权限才能上传照片。"); return; }
+  lifeUploadTarget = m;
+  document.getElementById("lifeFile").click();
+}
+document.getElementById("lifeFile").addEventListener("change", async function(){
+  const f = this.files && this.files[0]; this.value = "";
+  if(!f || !lifeUploadTarget) return;
+  const m = lifeUploadTarget;
+  try{
+    const a = await ASSETS.upload(f);
+    await DB.doc("life/" + m.id).set({ title:m.title, meta:m.meta, text:m.text, assetId:a.id, order:m.order });
+  }catch(err){ alert("上传失败：" + (err && err.message ? err.message : "请再试一次")); }
+});
+document.getElementById("lifeAddBtn").onclick = function(){
+  const inp = document.getElementById("lifeTitle");
+  const t = inp.value.trim();
+  if(!t || !DB) return;
+  DB.doc("life/" + nid("l")).set({ title:t, meta:"2026", text:"", assetId:"", order:Date.now()/1e10 + 10 })
+    .then(function(){ inp.value = ""; }).catch(function(){});
+};
+
+/* ================= diary ================= */
+function fmtDate(ts){
+  const d = new Date(ts);
+  return d.getFullYear() + "." + String(d.getMonth()+1).padStart(2,"0") + "." + String(d.getDate()).padStart(2,"0");
+}
+function renderDiary(){
+  const box = document.getElementById("diaryList");
+  document.getElementById("diaryLoading").classList.add("hide");
+  box.classList.remove("hide");
+  box.textContent = "";
+  const list = diaryDocs.slice().sort(function(a,b){ return (b.data.ts||0) - (a.data.ts||0); });
+  if(!list.length){
+    const p = document.createElement("p"); p.className = "note";
+    p.textContent = "还没有写过日记。上面那张纸就是给你写的。";
+    box.appendChild(p); return;
+  }
+  list.forEach(function(e){
+    const wrapEl = document.createElement("div"); wrapEl.className = "entry";
+    const paper = document.createElement("div"); paper.className = "paper";
+    const dl = document.createElement("div"); dl.className = "dline";
+    const t = document.createElement("span"); t.className = "t script"; t.textContent = esc(e.data.title) || "无题";
+    const dt = document.createElement("span"); dt.className = "dt cap"; dt.textContent = fmtDate(e.data.ts || Date.now());
+    dl.appendChild(t); dl.appendChild(dt);
+    const txt = document.createElement("div"); txt.className = "txt"; txt.textContent = esc(e.data.text);
+    const acts = document.createElement("div"); acts.className = "acts";
+    const bEdit = document.createElement("button"); bEdit.className = "mini"; bEdit.textContent = "改一改";
+    bEdit.onclick = function(){
+      document.getElementById("dTitle").value = esc(e.data.title);
+      document.getElementById("dText").value = esc(e.data.text);
+      document.getElementById("dSave").dataset.editing = e.id;
+      window.scrollTo({top:0,behavior:"smooth"});
+    };
+    const bDel = document.createElement("button"); bDel.className = "mini"; bDel.textContent = "删掉";
+    bDel.onclick = function(){ if(confirm("删掉这篇日记？")) DB.doc("diary/" + e.id).delete(); };
+    acts.appendChild(bEdit); acts.appendChild(bDel);
+    paper.appendChild(dl); paper.appendChild(txt); paper.appendChild(acts);
+    wrapEl.appendChild(paper); box.appendChild(wrapEl);
+  });
+}
+document.getElementById("dSave").onclick = function(){
+  const ti = document.getElementById("dTitle"), tx = document.getElementById("dText");
+  const text = tx.value.trim();
+  if(!text){ tx.focus(); return; }
+  if(!DB){ alert("需要登录 Claude 才能保存日记。"); return; }
+  const editing = this.dataset.editing;
+  const id = editing || nid("d");
+  const old = diaryDocs.filter(function(d){ return d.id === id; })[0];
+  DB.doc("diary/" + id).set({
+    title: ti.value.trim(), text: text,
+    ts: (old && old.data.ts) ? old.data.ts : Date.now()
+  }).then(function(){
+    ti.value = ""; tx.value = "";
+    delete document.getElementById("dSave").dataset.editing;
+    flash(document.getElementById("dSaved"));
+  }).catch(function(){ alert("没存成功，再试一次。"); });
+};
+document.getElementById("dClear").onclick = function(){
+  document.getElementById("dTitle").value = "";
+  document.getElementById("dText").value = "";
+  delete document.getElementById("dSave").dataset.editing;
+};
+document.getElementById("dDownload").onclick = async function(){
+  const list = diaryDocs.slice().sort(function(a,b){ return (a.data.ts||0) - (b.data.ts||0); });
+  let out = "我的年度日记\n\n";
+  if(!list.length){ out += "（还没有写过日记）\n"; }
+  list.forEach(function(e){
+    out += "────────────────────\n";
+    out += fmtDate(e.data.ts || Date.now()) + "　" + (esc(e.data.title) || "无题") + "\n\n";
+    out += esc(e.data.text) + "\n\n";
+  });
+  const filename = "我的日记.txt";
+  const blob = new Blob([out], {type:"text/plain;charset=utf-8"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = filename;
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+};
+
+/* ================= goals ================= */
+function renderGoals(){
+  const box = document.getElementById("goalsWrap");
+  document.getElementById("goalsLoading").classList.add("hide");
+  box.classList.remove("hide");
+  document.getElementById("addRow").style.display = "flex";
+  const years = {};
+  goalDocs.forEach(function(g){ const y = esc(g.data.year || "其他"); (years[y] = years[y] || []).push(g); });
+  const keys = Object.keys(years).sort().reverse();
+  box.textContent = "";
+  if(!keys.length){
+    const p = document.createElement("p"); p.className = "note"; p.textContent = "还没有目标，先加一个吧。";
+    box.appendChild(p); return;
+  }
+  keys.forEach(function(y){
+    const list = years[y].sort(function(a,b){ return (a.data.order||0) - (b.data.order||0); });
+    const done = list.filter(function(g){ return g.data.done; }).length;
+    const block = document.createElement("div"); block.className = "yearblock";
+    const head = document.createElement("div"); head.className = "yearhead";
+    const h3 = document.createElement("h3"); h3.className = "script"; h3.textContent = y + " 年";
+    const prog = document.createElement("span"); prog.className = "prog";
+    prog.textContent = done + " / " + list.length + " 完成";
+    head.appendChild(h3); head.appendChild(prog);
+    const bar = document.createElement("div"); bar.className = "bar";
+    const i = document.createElement("i");
+    i.style.width = (list.length ? Math.round(done / list.length * 100) : 0) + "%";
+    bar.appendChild(i);
+    const ul = document.createElement("ul"); ul.className = "goals";
+    list.forEach(function(g){
+      const li = document.createElement("li");
+      if(g.data.done) li.className = "done";
+      const btn = document.createElement("button");
+      btn.className = "tick" + (g.data.done ? " on" : ""); btn.textContent = "✓";
+      btn.onclick = function(){ if(DB) DB.doc("goals/" + g.id).update({ done: !g.data.done }).catch(function(){}); };
+      const span = document.createElement("span"); span.className = "gtext";
+      span.textContent = esc(g.data.text);
+      if(g.data.note){
+        const n = document.createElement("small"); n.className = "gnote"; n.textContent = esc(g.data.note);
+        span.appendChild(n);
+      }
+      const del = document.createElement("button");
+      del.className = "del"; del.textContent = "×";
+      del.onclick = function(){ if(confirm("删掉这个目标？")) DB.doc("goals/" + g.id).delete(); };
+      li.appendChild(btn); li.appendChild(span); li.appendChild(del);
+      ul.appendChild(li);
+    });
+    block.appendChild(head); block.appendChild(bar); block.appendChild(ul);
+    box.appendChild(block);
+  });
+}
+document.getElementById("gAdd").onclick = function(){
+  const input = document.getElementById("gText");
+  const text = input.value.trim();
+  if(!text || !DB) return;
+  DB.doc("goals/" + nid("g")).set({
+    year: document.getElementById("gYear").value, text: text, done: false, order: Date.now()
+  }).then(function(){ input.value = ""; }).catch(function(){});
+};
+document.getElementById("gText").addEventListener("keydown", function(e){
+  if(e.key === "Enter") document.getElementById("gAdd").click();
+});
+
+/* ================= photos ================= */
+function renderPhotos(){
+  const gal = document.getElementById("gal");
+  gal.textContent = "";
+  photoDocs.slice().sort(function(a,b){ return (b.data.ts||0) - (a.data.ts||0); }).forEach(function(p){
+    if(!p.data.assetId) return;
+    const fig = document.createElement("figure");
+    const img = document.createElement("img");
+    img.src = assetSrc(p.data.assetId);
+    img.alt = esc(p.data.caption) || "2026 照片"; img.loading = "lazy";
+    fig.appendChild(img);
+    const cap = document.createElement("figcaption");
+    cap.textContent = esc(p.data.caption) || "点这里加说明";
+    cap.style.cursor = "text";
+    cap.onclick = function(){
+      const v = prompt("照片说明", esc(p.data.caption));
+      if(v !== null) DB.doc("photos/" + p.id).update({ caption: v.slice(0,120) }).catch(function(){});
+    };
+    fig.appendChild(cap);
+    const x = document.createElement("button");
+    x.className = "x"; x.textContent = "×";
+    x.onclick = function(){
+      if(!confirm("删掉这张照片？")) return;
+      DB.doc("photos/" + p.id).delete().then(function(){
+        if(ASSETS && p.data.assetId) ASSETS.delete(p.data.assetId).catch(function(){});
+      }).catch(function(){});
+    };
+    fig.appendChild(x);
+    gal.appendChild(fig);
+  });
+}
+const drop = document.getElementById("drop"), fileInput = document.getElementById("file");
+drop.onclick = function(){ fileInput.click(); };
+drop.addEventListener("dragover", function(e){ e.preventDefault(); drop.classList.add("over"); });
+drop.addEventListener("dragleave", function(){ drop.classList.remove("over"); });
+drop.addEventListener("drop", function(e){ e.preventDefault(); drop.classList.remove("over"); if(e.dataTransfer) upload(e.dataTransfer.files); });
+fileInput.addEventListener("change", function(){ upload(fileInput.files); fileInput.value = ""; });
+async function upload(files){
+  const note = document.getElementById("photoNote");
+  if(!ASSETS || !DB){ note.textContent = "现在不能上传：需要登录并有编辑权限。"; return; }
+  const list = Array.prototype.slice.call(files).filter(function(f){ return f.type.indexOf("image/") === 0; });
+  if(!list.length) return;
+  let n = 0;
+  for(const f of list){
+    note.textContent = "上传中 " + (++n) + " / " + list.length + "…";
+    try{
+      const a = await ASSETS.upload(f);
+      await DB.doc("photos/" + nid("p")).set({ assetId: a.id, caption: "", ts: Date.now() });
+    }catch(err){
+      note.textContent = "上传失败：" + (err && err.message ? err.message : "请再试一次"); return;
+    }
+  }
+  note.textContent = "上传好了 " + list.length + " 张。点照片下面的字可以加说明。";
+}
+
+/* ================= 本地存储 shim（Netlify / GitHub Pages 用） =================
+   这个版本不靠 Claude 的服务器：
+   - 目标 / 日记 / 生活感想 存在浏览器的 localStorage
+   - 照片存在浏览器的 IndexedDB
+   换一台电脑或清掉浏览器数据就没了，所以日记记得按「下载整本日记」备份。
+   ========================================================================= */
+const NS = "yearreview:";  // 换个名字，免得跟别的网站撞
+const ASSET_URL = {};
+const BLANK = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
+function assetSrc(id){ return (id && ASSET_URL[id]) || BLANK; }
+
+const SEED = {
+  // 预设的目标。id 自己取，不要重复。done: true 就是已完成。
+  goals: {
+    "a1": {"year":"2026","text":"今年完成的一件事","done":true,"note":"括号里的小字，可以不写","order":1},
+    "a2": {"year":"2026","text":"今年完成的另一件事","done":true,"order":2},
+    "a3": {"year":"2026","text":"今年没做到的事","done":false,"note":"原因写这里","order":3},
+    "b1": {"year":"2027","text":"明年想做的事","done":false,"order":1},
+    "b2": {"year":"2027","text":"明年想做的另一件事","done":false,"order":2}
+  }
+};
+
+function seedOnce(){
+  if(localStorage.getItem(NS + "__seeded")) return;
+  Object.keys(SEED).forEach(function(col){
+    Object.keys(SEED[col]).forEach(function(id){
+      localStorage.setItem(NS + col + "/" + id, JSON.stringify(SEED[col][id]));
+    });
+  });
+  localStorage.setItem(NS + "__seeded", "1");
+}
+
+const LISTENERS = {};
+function readCol(col){
+  const out = [], pre = NS + col + "/";
+  for(let i = 0; i < localStorage.length; i++){
+    const k = localStorage.key(i);
+    if(k && k.indexOf(pre) === 0){
+      try{
+        const v = JSON.parse(localStorage.getItem(k));
+        out.push({ id: k.slice(pre.length), data: function(){ return v; } });
+      }catch(e){}
+    }
+  }
+  return out;
+}
+function notify(col){
+  (LISTENERS[col] || []).forEach(function(cb){ cb({ docs: readCol(col) }); });
+}
+const LocalDB = {
+  doc: function(path){
+    const col = path.slice(0, path.indexOf("/")), key = NS + path;
+    return {
+      set: function(o){ localStorage.setItem(key, JSON.stringify(o)); notify(col); return Promise.resolve(); },
+      update: function(o){
+        let cur = {};
+        try{ cur = JSON.parse(localStorage.getItem(key)) || {}; }catch(e){}
+        localStorage.setItem(key, JSON.stringify(Object.assign(cur, o))); notify(col); return Promise.resolve();
+      },
+      delete: function(){ localStorage.removeItem(key); notify(col); return Promise.resolve(); }
+    };
+  },
+  collection: function(col){
+    return { onSnapshot: function(cb){
+      (LISTENERS[col] = LISTENERS[col] || []).push(cb);
+      setTimeout(function(){ cb({ docs: readCol(col) }); }, 0);
+    } };
+  }
+};
+
+let IDB = null;
+function openIDB(){
+  return new Promise(function(res){
+    if(!window.indexedDB) return res(null);
+    const r = indexedDB.open("yearreview", 1);
+    r.onupgradeneeded = function(){ r.result.createObjectStore("assets"); };
+    r.onsuccess = function(){ res(r.result); };
+    r.onerror = function(){ res(null); };
+  });
+}
+function idbLoadAll(){
+  return new Promise(function(res){
+    try{
+      const tx = IDB.transaction("assets", "readonly"), st = tx.objectStore("assets");
+      const ks = st.getAllKeys(), vs = st.getAll();
+      tx.oncomplete = function(){
+        (ks.result || []).forEach(function(k, i){
+          try{ ASSET_URL[k] = URL.createObjectURL(vs.result[i]); }catch(e){}
+        });
+        res();
+      };
+      tx.onerror = function(){ res(); };
+    }catch(e){ res(); }
+  });
+}
+const LocalAssets = {
+  upload: function(file){
+    const id = "a" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+    return new Promise(function(res, rej){
+      const tx = IDB.transaction("assets", "readwrite");
+      tx.objectStore("assets").put(file, id);
+      tx.oncomplete = function(){ ASSET_URL[id] = URL.createObjectURL(file); res({ id: id }); };
+      tx.onerror = function(){ rej(tx.error || new Error("存不进去")); };
+    });
+  },
+  delete: function(id){
+    return new Promise(function(res){
+      delete ASSET_URL[id];
+      try{
+        const tx = IDB.transaction("assets", "readwrite");
+        tx.objectStore("assets").delete(id);
+        tx.oncomplete = res; tx.onerror = res;
+      }catch(e){ res(); }
+    });
+  }
+};
+
+/* ================= boot ================= */
+seedOnce();
+renderLife();
+(async function(){
+  IDB = await openIDB();
+  if(IDB) await idbLoadAll();
+  DB = LocalDB;
+  ASSETS = IDB ? LocalAssets : null;
+  ["goalsLoading","diaryLoading"].forEach(function(id){ document.getElementById(id).classList.add("hide"); });
+  if(!ASSETS){ document.getElementById("photoOffline").classList.remove("hide"); drop.classList.add("hide"); }
+  DB.collection("goals").onSnapshot(function(snap){
+    goalDocs = snap.docs.map(function(d){ return { id:d.id, data:d.data() }; }); renderGoals();
+  });
+  DB.collection("photos").onSnapshot(function(snap){
+    photoDocs = snap.docs.map(function(d){ return { id:d.id, data:d.data() }; }); renderPhotos();
+  });
+  DB.collection("life").onSnapshot(function(snap){
+    lifeDocs = snap.docs.map(function(d){ return { id:d.id, data:d.data() }; });
+    if(document.activeElement && document.activeElement.tagName === "TEXTAREA"
+       && document.activeElement.closest(".moment")) return;
+    renderLife();
+  });
+  DB.collection("diary").onSnapshot(function(snap){
+    diaryDocs = snap.docs.map(function(d){ return { id:d.id, data:d.data() }; }); renderDiary();
+  });
+})();
+</script>
+</body>
+</html>
